@@ -131,3 +131,6 @@ dmypy.json
 # Pyre type checker
 .pyre/
 /data.h5
+
+# eosvc local bookkeeping (access policy lock)
+.eosvc/
