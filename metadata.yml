@@ -4,12 +4,12 @@ Status: Ready
 Title: MechGate E. coli Permeation
 Description: 'Scores five Escherichia coli measures: OmpF, multi-porin and lipid-route
   permeation, efflux and whole-cell activity (MIC of 8 ug/mL or lower), from nine
-  descriptors. Porin scores rest on small literature sets (45 and 62 molecules),
-  lipid-route and efflux on CO-ADD screens, and activity on ChEMBL; each score has a
-  percentile against 73,154 CO-ADD compounds, and all but efflux a binary call. Evaluated
-  against the Gram-negative activity of 544 known antibacterials. Different SMILES of one
-  molecule can give different scores due to 3D conformer generation. Large molecules may
-  be slower.'
+  descriptors. Porin scores rest on small literature sets (45 and 62 molecules), lipid-route
+  and efflux on CO-ADD screens, and activity on ChEMBL; each score has a percentile
+  against 73,154 CO-ADD compounds, and all but efflux a binary call. Evaluated against
+  the Gram-negative activity of 544 known antibacterials. Different SMILES of one
+  molecule can give different scores due to 3D conformer generation. Large molecules
+  may be slower.'
 Deployment:
   - Local
 Source: Local
@@ -49,8 +49,8 @@ Docker Architecture:
   - AMD64
   - ARM64
 Apptainer: https://models-sif.s3.eu-north-1.amazonaws.com/eos8bpb_v1.sif
-Model Size: 5.0
-Environment Size: 1587.0
+Model Size: 6.0
+Environment Size: 1536.0
 Image Size: 1710.52
 Computational Performance 1: 24.93
 Computational Performance 2: 60.5
