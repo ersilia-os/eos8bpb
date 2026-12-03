@@ -2,13 +2,17 @@ Identifier: eos8bpb
 Slug: ecoli-permeation-efflux
 Status: Ready
 Title: MechGate E. coli Permeation
-Description: 'Scores a molecule on five Escherichia coli barriers: OmpF porin permeation,
-  multi-porin permeation, lipid-route permeation, efflux susceptibility and whole-cell
-  activity (MIC of 8 ug/mL or lower), from 3D conformer and charge descriptors at
-  pH 7.4. Models were trained on CO-ADD screens and ChEMBL; each score carries a percentile
-  against 73,154 CO-ADD compounds, with four binary calls at the authors cut-offs.
-  Validated retrospectively on marketed drugs. Output depends on the SMILES string
-  written, and large molecules are slow.'
+Description: 'Scores a molecule on five Escherichia coli measures: OmpF porin permeation,
+  multi-porin permeation, lipid-route (outer-membrane) permeation, efflux susceptibility
+  and whole-cell activity (MIC of 8 ug/mL or lower), from nine descriptors including size,
+  charge and logP at pH 7.4 and conformer dipoles. Porin scores rest on small literature
+  sets of measured porin permeation (45 and 62 molecules), the lipid-route and efflux
+  models on CO-ADD screens, and the activity model on ChEMBL; each score carries a
+  percentile against 73,154 CO-ADD compounds, with binary calls at the authors cut-offs
+  for all but efflux. All five measures were evaluated retrospectively against the
+  Gram-negative activity of 544 known antibacterials. Different SMILES of the same
+  molecule can give different scores because 3D conformers are generated from the input
+  string. Predictions for large molecules may be slower.'
 Deployment:
   - Local
 Source: Local
