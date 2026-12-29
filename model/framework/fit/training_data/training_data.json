@@ -1,0 +1,243 @@
+{
+  "eos_id": "eos8bpb",
+  "slug": "ecoli-permeation-efflux",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "partial",
+  "caveat": "Three of the four trained scores have their data here. The multi-porin score rests on only 62 molecules. 32 of the 965 efflux rows were not used in training and are not known. The 16,237 ChEMBL molecules behind the activity score were not published. All percentiles are ranks against CO-ADD.",
+  "licence_note": "No terms were found for the CO-ADD download. The multi-porin labels are published inside the model file, in a deposit under GPL-2.0; the paper is CC BY 4.0. The earlier record gave no licence.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "ompf_score",
+      "status": "no_training_set",
+      "reason_code": "formula",
+      "reason": "A written formula with equal weights: minus z(molecular weight) plus z(net charge at pH 7.4) plus z(number of primary amines on sp3 carbon). No weight is fitted.",
+      "evidence": "Constants OMPF_Z in https://github.com/qinlang0008-blip/mechgate/blob/06b154113e562125e58c6da9ed12796ccc2b88cf/mechgate/core.py; paper (https://arxiv.org/abs/2610.33809v1), section OmpF measure, and Supplementary Note S4.",
+      "confidence": "high",
+      "note": "Not free of data: the three means and three standard deviations inside z(), and the signs, were estimated from 45 molecules with a measured OmpF permeability (library ompf-standardisation-45)."
+    },
+    {
+      "name": "ompf_percentile",
+      "status": "derived",
+      "reason_code": "derived",
+      "reason": "A rank: the mid-rank position of ompf_score among the 73,154 CO-ADD reference molecules (library coadd-reference). It has no labels of its own."
+    },
+    {
+      "name": "ompf_cut",
+      "status": "derived",
+      "reason_code": "derived",
+      "reason": "1 when ompf_percentile is at least 0.95, a cut chosen by the authors."
+    },
+    {
+      "name": "multiporin_score",
+      "status": "extracted",
+      "file": "data/multiporin_score.csv",
+      "n_rows": 62,
+      "n_positives": 34,
+      "label_type": "binary",
+      "label_rule": "1 = permeates through the porins OmpF, OmpC or PhoE, 0 = does not; the authors set the classes from published measurements and give no cut-off",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/qinlang0008-blip/mechgate/blob/06b154113e562125e58c6da9ed12796ccc2b88cf/mechgate/models/l2_s1_9col_IL.joblib",
+      "source_key": "entries 训练IK (62 training InChIKeys) and y (62 labels) inside the file",
+      "dataset_url": "https://doi.org/10.5281/zenodo.23431905",
+      "data_license": "GPL-2.0-only",
+      "data_license_source": "https://doi.org/10.5281/zenodo.23431905",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "The model file itself lists the 62 InChIKeys and labels. With the SMILES stored here, the means and variances of molecular weight, rotatable bond fraction, primary amines, net charge and logP equal those of the scaler in the same file (mean weight 362.079048387; without one molecule 365.86). The labels, drawn with the seed of each tree, give the root of all 100 trees (5 when shuffled), and all 77 splits checked (four of these properties) are reproduced (0 when shuffled).",
+      "confidence": "high",
+      "note": "The authors publish InChIKeys, not SMILES. The SMILES were looked up in PubChem by InChIKey; three were written by hand with the same InChIKey: the anions of cefaclor and of ceftazidime (E isomer), and imipenem as a zwitterion. The compounds come from four papers: Yoshimura and Nikaido 1985, Nikaido and Rosenberg 1983, Sugawara et al. 2016 and Boi et al. 2025. Three compounds appear twice, in two forms (cefazolin, cefamandole, aztreonam), and aztreonam has both labels. How many molecules were left out while labelling is not published, so n_dropped is 0. The authors tested only by leaving one molecule out."
+    },
+    {
+      "name": "multiporin_percentile",
+      "status": "derived",
+      "file": "data/multiporin_score.csv",
+      "reason_code": "derived",
+      "reason": "A rank: the mid-rank position of multiporin_score among the 73,154 CO-ADD reference molecules (library coadd-reference). It has no labels of its own.",
+      "data_license": "GPL-2.0-only",
+      "data_license_source": "https://doi.org/10.5281/zenodo.23431905",
+      "data_license_basis": "deposit-metadata"
+    },
+    {
+      "name": "multiporin_cut",
+      "status": "derived",
+      "file": "data/multiporin_score.csv",
+      "reason_code": "derived",
+      "reason": "1 when multiporin_percentile is at least 0.98, a cut chosen by the authors.",
+      "data_license": "GPL-2.0-only",
+      "data_license_source": "https://doi.org/10.5281/zenodo.23431905",
+      "data_license_basis": "deposit-metadata"
+    },
+    {
+      "name": "lipid_score",
+      "status": "extracted",
+      "file": "data/lipid_score.csv",
+      "n_rows": 551,
+      "n_positives": 353,
+      "label_type": "binarised",
+      "cut_chosen_by": "authors",
+      "label_rule": "Only molecules that inhibit the lpxC mutant (MB4902) by more than the mean + 4 SD of the screen (63.10%). 1 = held back by the outer membrane: inhibition of the wild type (ATCC 25922) at or below its mean + 4 SD (43.31%); 0 = above it. Single concentration, mostly 32 ug/mL",
+      "n_excluded": 0,
+      "n_dropped": 13,
+      "n_unparseable_smiles": 0,
+      "source": "https://db.co-add.org/javax.faces.resource/CO-ADD_InhibitionData_r03_01-02-2020_CSV.zip.xhtml?ln=files",
+      "source_key": "CO-ADD_InhibitionData_r03_01-02-2020_CSV.csv, columns SMILES and INHIB_AVE, strains ATCC 25922 and lpxC; MB4902",
+      "dataset_url": "https://db.co-add.org/downloads/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Rebuilt from the rule in Supplementary Table S8: 74,176 molecules tested on all three strains and 564 selected, as in the paper and in the file name kept in the checkpoint (oil_features_casecontrol564.tsv). The 551 rows give the feature variances of the checkpoint (logP 4.43125079; 4.43894 without one row). In COADD_ID order, the labels drawn with the seed of each tree give the root of all 100 trees (1 when shuffled), and all 317 splits checked are reproduced (0 when shuffled).",
+      "confidence": "high",
+      "note": "A high score means the molecule is held back. The 13 rows dropped are those without computable partial charges (metal complexes and unreadable structures). Rows are in COADD_ID order, the order used in training. Four rows repeat a compound, and one compound has both labels."
+    },
+    {
+      "name": "lipid_percentile",
+      "status": "derived",
+      "file": "data/lipid_score.csv",
+      "reason_code": "derived",
+      "reason": "A rank: the mid-rank position of the reversed lipid_score among the 73,154 CO-ADD reference molecules (library coadd-reference). It has no labels of its own.",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded"
+    },
+    {
+      "name": "lipid_cut",
+      "status": "derived",
+      "file": "data/lipid_score.csv",
+      "reason_code": "derived",
+      "reason": "1 when lipid_percentile is at least 0.99, a cut chosen by the authors.",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded"
+    },
+    {
+      "name": "efflux_score",
+      "status": "extracted",
+      "file": "data/efflux_score.csv",
+      "n_rows": 965,
+      "n_positives": 765,
+      "label_type": "binarised",
+      "cut_chosen_by": "authors",
+      "label_rule": "Only molecules that inhibit the tolC mutant (MB5747) by more than the mean + 4 SD of the screen (75.12%). 1 = pumped out: inhibition of the wild type (ATCC 25922) at or below its mean + 4 SD (43.31%); 0 = above it. Single concentration, mostly 32 ug/mL",
+      "n_excluded": 0,
+      "n_dropped": 4,
+      "n_unparseable_smiles": 0,
+      "source": "https://db.co-add.org/javax.faces.resource/CO-ADD_InhibitionData_r03_01-02-2020_CSV.zip.xhtml?ln=files",
+      "source_key": "CO-ADD_InhibitionData_r03_01-02-2020_CSV.csv, columns SMILES and INHIB_AVE, strains ATCC 25922 and tolC; MB5747",
+      "dataset_url": "https://db.co-add.org/downloads/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "training_subset": "superset",
+      "n_trained": 933,
+      "evidence": "Rebuilt from the rule in Supplementary Table S8. The authors give 965 molecules for the full set and 933 (744 pumped, 189 not) for training (Note S4 and the scaler in the checkpoint). A logistic regression fitted on the 965 is close to the shipped one: coefficients 0.533 and -0.375 against 0.522 and -0.383 (0.128 and 0.053 with shuffled labels). 15 of the 544 marketed drugs are in the set, the number the paper removes.",
+      "confidence": "high",
+      "note": "32 of these rows (21 pumped, 11 not) were not used in training, because a feature of an earlier design was missing for them; the authors do not say which, and they could not be identified. The 4 rows dropped have structures that give no logP. Nine rows repeat a compound, and two compounds have both labels. The external test set, 1,462 molecules of El Zahed et al. 2021, is not training data."
+    },
+    {
+      "name": "efflux_percentile",
+      "status": "derived",
+      "file": "data/efflux_score.csv",
+      "reason_code": "derived",
+      "reason": "A rank: the mid-rank position of the reversed efflux_score among the 73,154 CO-ADD reference molecules (library coadd-reference). It has no labels of its own.",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded"
+    },
+    {
+      "name": "activity_score",
+      "status": "unreleased",
+      "reason_code": "not_released",
+      "reason": "XGBoost fitted on 16,237 ChEMBL molecules tested on E. coli ATCC 25922 (4,582 active, median MIC at or below 8 ug/mL). The authors publish the counts and the filtering rules, but not the table or the ChEMBL release.",
+      "dataset_url": "https://www.ebi.ac.uk/chembl/",
+      "evidence": "Supplementary Note S5 and Table S7 (https://arxiv.org/abs/2610.33809v1); the model file https://github.com/qinlang0008-blip/mechgate/blob/06b154113e562125e58c6da9ed12796ccc2b88cf/mechgate/models/pen_9col_IM.joblib holds the 16,237 labels (4,582 active), without molecule identifiers.",
+      "confidence": "high",
+      "note": "The public data gives a similar table, not this one: ChEMBL 37 has 21,405 MIC records for this strain and 17,297 molecules with a usable value, against 21,853 and 17,680 in the paper. The authors then removed 1,443 more molecules (an overlap they do not define, and molecules without computable features), without a list."
+    },
+    {
+      "name": "activity_percentile",
+      "status": "derived",
+      "reason_code": "derived",
+      "reason": "A rank: the mid-rank position of activity_score among the 73,154 CO-ADD reference molecules (library coadd-reference). It has no labels of its own."
+    },
+    {
+      "name": "activity_call",
+      "status": "derived",
+      "reason_code": "derived",
+      "reason": "1 when activity_score is at least 0.50, a cut chosen by the authors."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "ompf-standardisation-45",
+      "status": "unreleased",
+      "dataset_role": "reference-set",
+      "dataset": "45 molecules with a relative OmpF permeability (glycine = 100%): 35 from Boi et al. 2025, 7 from Ferreira et al. 2019, 2 from Acosta-Gutierrez et al. 2018 and 1 from Zahn et al. 2016",
+      "label_origin": "measured",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "reason_code": "not_released",
+      "reason": "The four papers are published, but the list of the 45 molecules (scale_A_v2.tsv) is not.",
+      "evidence": "Supplementary Note S4 (https://arxiv.org/abs/2610.33809v1).",
+      "confidence": "high",
+      "note": "Gives the means, standard deviations and signs of the ompf_score formula."
+    },
+    {
+      "name": "coadd-reference",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "CO-ADD single-concentration inhibition data, release r03 (1 February 2020): 73,154 of the 74,176 molecules tested on E. coli wild type, lpxC and tolC",
+      "dataset_url": "https://db.co-add.org/downloads/",
+      "reason_code": "public_dataset",
+      "reason": "Public file of 12.8 MB (zip). The model only ships the five sorted lists of scores of these molecules, without their identity.",
+      "label_origin": "none",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "The efflux score of 1,500 random molecules of this release was computed: 99.9% are in the stored list of efflux scores (0% after adding 0.000003 to logP).",
+      "confidence": "high",
+      "note": "Trained nothing: every percentile output is a rank against these molecules, and three of the four calls are cuts on those ranks. The other 1,022 molecules were left out by two structure rules (5) or for missing features (1,017)."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "no data: unreleased",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "SI build rules recorded; not rebuilt"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "licence",
+      "decision": "leave empty",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with coverage table)",
+    "collected": "December 2026",
+    "converted": "2026-12-28"
+  }
+}
